@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie - Online Food Ordering</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🍔 Foodie Online Food Ordering</h1>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('cart') }}">My Cart 🛒</a>
+
+            {% if session.get('user') %}
+                <span>Welcome!</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="foods">
+
+        <h2>Our Popular Foods</h2>
+
+        <div class="food-container">
+
+            {% for food in foods %}
+
+            <div class="food-card">
+
+                <h3>{{ food.name }}</h3>
+
+                <p>Price: ₹{{ food.price }}</p>
+
+                <a href="{{ url_for('add_to_cart', food_id=food.id) }}">
+                    <button>Add to Cart</button>
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Foodie. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
